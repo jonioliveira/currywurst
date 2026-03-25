@@ -3,7 +3,7 @@
 CLAUDE.md
 currywurst
 currywurst-server
-server
+/server
 *.test
 *.out
 .claude/
