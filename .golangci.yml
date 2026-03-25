@@ -1,0 +1,33 @@
+version: "2"
+
+run:
+  go: "1.26"
+
+linters:
+  # Default enabled: errcheck, govet, ineffassign, staticcheck, unused
+  enable:
+    - bodyclose
+    - errorlint
+    - godot
+    - loggercheck
+    - misspell
+    - noctx
+    - unconvert
+    - unparam
+
+  settings:
+    errcheck:
+      # Intentionally fire-and-forget: body drains and encoder writes to ResponseWriter.
+      exclude-functions:
+        - io.ReadAll
+        - (*encoding/json.Encoder).Encode
+        - (net/http.ResponseWriter).Write
+        - (io.Closer).Close
+        - (*os.File).Close
+
+  exclusions:
+    rules:
+      - path: "_test\\.go"
+        linters:
+          - godot
+          - noctx
