@@ -1,0 +1,10 @@
+.DS_Store
+.env
+CLAUDE.md
+currywurst
+currywurst-server
+server
+*.test
+*.out
+.claude/
+.serena/
